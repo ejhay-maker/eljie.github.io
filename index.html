@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eljie M. Gorospe | Web Developer Portfolio</title>
+<meta name="description" content="Portfolio of Eljie M. Gorospe, a third-year BSIT student at Panpacific University looking for an entry-level web developer role.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f4f3;
+    --ink: #1b2430;
+    --muted: #556070;
+    --rule: #c8d0d8;
+    --accent: #2346c8;
+    --sans: "Familjen Grotesk", "Segoe UI", Arial, sans-serif;
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: #14298a; }
+  a:focus-visible, .cert a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 4rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+  }
+
+  /* left rail */
+  .rail { position: sticky; top: 3rem; align-self: start; font-family: var(--sans); }
+  .photo {
+    width: 11rem; height: 13.5rem;
+    background: #dfe4e8;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    display: grid; place-items: center;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo.nophoto::after { content: "EG"; font-size: 2.6rem; font-weight: 600; color: var(--muted); }
+  .rail h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 .25rem; font-weight: 700; }
+  .rail .role { margin: 0 0 1.5rem; color: var(--muted); font-size: 1.02rem; }
+  .rail nav ul { list-style: none; margin: 0 0 1.75rem; padding: 0; border-left: 2px solid var(--rule); }
+  .rail nav a {
+    display: block; padding: .2rem 0 .2rem .9rem; margin-left: -2px;
+    border-left: 2px solid transparent;
+    color: var(--ink); text-decoration: none; font-weight: 500;
+  }
+  .rail nav a:hover { border-left-color: var(--accent); color: var(--accent); }
+  .rail .quick { font-size: .98rem; line-height: 1.6; }
+  .rail .quick p { margin: 0 0 .35rem; }
+
+  /* main column */
+  main { max-width: 41rem; }
+  .lede {
+    font-family: var(--sans);
+    font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.5rem;
+  }
+  section { padding-top: 2.75rem; margin-top: 2.75rem; border-top: 1px solid var(--rule); }
+  section:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+  h2 { font-family: var(--sans); font-size: 1.45rem; font-weight: 700; margin: 0 0 1rem; }
+  h3 { font-family: var(--sans); font-size: 1.12rem; font-weight: 600; margin: 0; }
+  p { margin: 0 0 1rem; }
+
+  .edu .when { color: var(--muted); margin: 0 0 .5rem; }
+
+  dl.skills { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; row-gap: .6rem; column-gap: 1rem; }
+  dl.skills dt { font-family: var(--sans); font-weight: 600; }
+  dl.skills dd { margin: 0; }
+
+  .project { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+  .project:first-of-type { border-top: 0; padding-top: 0; }
+  .project p { margin: .35rem 0 0; }
+  .project .built { color: var(--muted); font-size: .98rem; }
+  .project .links { margin-top: .4rem; font-family: var(--sans); font-weight: 500; }
+  .project .links a + a { margin-left: 1.25rem; }
+
+  .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .cert a { display: block; border: 1px solid var(--rule); background: #fff; }
+  .cert img { display: block; width: 100%; height: auto; }
+  .cert h3 { margin-top: .6rem; font-size: 1.02rem; }
+  .cert p { margin: .1rem 0 0; font-size: .95rem; color: var(--muted); line-height: 1.5; }
+
+  ul.plain { margin: 0 0 1rem; padding-left: 1.2rem; }
+  ul.plain li { margin-bottom: .4rem; }
+
+  .contact dl { display: grid; grid-template-columns: 7rem 1fr; row-gap: .5rem; margin: 0; }
+  .contact dt { font-family: var(--sans); font-weight: 600; }
+  .contact dd { margin: 0; overflow-wrap: anywhere; }
+
+  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .92rem; }
+
+  @media (max-width: 52rem) {
+    .layout { grid-template-columns: 1fr; gap: 2rem; padding: 1.75rem 1.25rem 3rem; }
+    .rail { position: static; display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: start; }
+    .photo { width: 7.5rem; height: 9.5rem; margin-bottom: 0; grid-row: 1 / span 2; }
+    .rail nav, .rail .quick { grid-column: 1 / -1; }
+    .rail nav { margin-top: 1.25rem; }
+    .rail nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; border-left: 0; margin-bottom: 1rem; }
+    .rail nav a { border-left: 0; padding: .1rem 0; margin-left: 0; }
+    .certs { grid-template-columns: 1fr; }
+    dl.skills, .contact dl { grid-template-columns: 1fr; }
+    dl.skills dd { margin-bottom: .5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="rail">
+    <div class="photo"><img src="images/profile.jpg" alt="Eljie M. Gorospe" onerror="this.parentNode.classList.add('nophoto');this.remove();"></div>
+    <div>
+      <h1>Eljie M. Gorospe</h1>
+      <p class="role">BSIT student, aspiring web developer</p>
+    </div>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="quick">
+      <p><a href="mailto:eljie.gorospe.ecoast@panpacificu.edu.ph">Email me</a></p>
+      <p><a href="https://github.com/your-username">GitHub</a></p>
+      <p><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></p>
+    </div>
+  </aside>
+
+  <main>
+    <section id="about">
+      <p class="lede">I build small web systems and test them until they hold up.</p>
+      <p>I’m Eljie Gorospe, a third-year Bachelor of Science in Information Technology student at Panpacific University in Urdaneta. I work mostly with PHP and MySQL for the web, write programs in Python, and like testing a system to find what breaks before a user does. This site collects my projects, certificates, and contact details in one place.</p>
+      <h2>Career objective</h2>
+      <p>I’m looking for an entry-level Web Developer position, or an internship, where I can work on real websites and systems for clients. Over the next few years I want to grow into a full-stack developer who can take a feature from the database to the screen and check it before anyone else has to.</p>
+    </section>
+
+    <section id="education" class="edu">
+      <h2>Education</h2>
+      <h3>Bachelor of Science in Information Technology</h3>
+      <p class="when">Panpacific University, School of Information Technology, Urdaneta Campus. Currently in third year.</p>
+      <p>Alongside my regular subjects, I have finished short certificate courses in HTML, Python, networking, and IT customer support (see the certificates below). Subjects that shaped my projects the most were web development, programming, and software testing.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Technical skills</h2>
+      <dl class="skills">
+        <dt>Web</dt><dd>HTML, CSS, JavaScript, PHP</dd>
+        <dt>Programming</dt><dd>Python, PHP, JavaScript</dd>
+        <dt>Databases</dt><dd>MySQL with phpMyAdmin, JSON data storage</dd>
+        <dt>Networking</dt><dd>Networking fundamentals</dd>
+        <dt>Tools</dt><dd>Git and GitHub, Netlify, InfinityFree hosting, MockFlow for wireframes, Windows 11</dd>
+        <dt>Testing</dt><dd>Manual testing, test planning, bug reports, ISO 9126 quality checklist</dd>
+        <dt>Support</dt><dd>Basic help desk and troubleshooting practice</dd>
+      </dl>
+    </section>
+
+    <section id="projects">
+      <h2>Projects and accomplishments</h2>
+
+      <article class="project">
+        <h3>Student Information System (PHP and MySQL)</h3>
+        <p>A web system for managing departments, courses, and students. It has login and logout, a dashboard, add, edit, and delete pages for each record type, student academic history, status updates, and an admin activity log that records changes. I deployed it online on InfinityFree.</p>
+        <p class="built">Built with PHP, MySQL, HTML, and CSS.</p>
+        <p class="links"><a href="http://sis-eljie.infinityfreeapp.com">Open the live system</a></p>
+      </article>
+
+      <article class="project">
+        <h3>Student Information System (Python)</h3>
+        <p>A second version of the same idea, written in Python. Records are stored in JSON files and the folders are arranged so the project can be moved to the cloud later. The code is kept in a GitHub repository.</p>
+        <p class="built">Built with Python and JSON.</p>
+        <p class="links"><a href="https://github.com/your-username/student-info-system">View the repository</a></p>
+      </article>
+
+      <article class="project">
+        <h3>Full-stack deployment lab</h3>
+        <p>A PHP and MySQL page hosted on InfinityFree. I created the database table in phpMyAdmin, uploaded the files, and confirmed the live page could connect to the database.</p>
+        <p class="links"><a href="http://eljie-lab2026.infinityfreeapp.com">Open the live page</a></p>
+      </article>
+
+      <article class="project">
+        <h3>MathAdventure, capstone project</h3>
+        <p>A gamified math learning system for Grade 1 learners, developed with a group of four. I wrote the Technical Background section of Chapter 1 of our paper.</p>
+      </article>
+
+      <article class="project">
+        <h3>RE:BOOT, capsule proposal</h3>
+        <p>A proposal for a 2D game that teaches basic IT and programming concepts. Players work in a glitched virtual world using a Debugger tool and visual code blocks. In our group I wrote the Background of the Study, Variables, Sources of Data, and Instrument sections.</p>
+      </article>
+
+      <article class="project">
+        <h3>SwagLabs manual testing, group project</h3>
+        <p>Our group wrote a full test plan for the SwagLabs demo store at saucedemo.com and tested it on Windows 11 with Google Chrome. My part was the bug reports and the ISO 9126 checklist.</p>
+      </article>
+    </section>
+
+    <section id="certificates">
+      <h2>Certificates and trainings</h2>
+      <p>Select a certificate to see the full image.</p>
+      <ul class="certs">
+        <li class="cert">
+          <a href="images/cert-it-customer-support-basics.png"><img src="images/cert-it-customer-support-basics.png" alt="Certificate details for IT Customer Support Basics" loading="lazy"></a>
+          <h3>IT Customer Support Basics</h3>
+          <p>4 hours, June 14, 2026. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
+        </li>
+        <li class="cert">
+          <a href="images/cert-html-essentials.png"><img src="images/cert-html-essentials.png" alt="Certificate details for HTML Essentials" loading="lazy"></a>
+          <h3>HTML Essentials</h3>
+          <p>30 hours, May 9, 2026. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
+        </li>
+        <li class="cert">
+          <a href="images/cert-networking-basics.png"><img src="images/cert-networking-basics.png" alt="Certificate details for Networking Basics" loading="lazy"></a>
+          <h3>Networking Basics</h3>
+          <p>22 hours, February 15, 2025. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
+        </li>
+        <li class="cert">
+          <a href="images/cert-python-essentials-2.png"><img src="images/cert-python-essentials-2.png" alt="Certificate details for Python Essentials 2" loading="lazy"></a>
+          <h3>Python Essentials 2</h3>
+          <p>40 hours, February 15, 2025. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
+        </li>
+        <li class="cert">
+          <a href="images/cert-python-essentials-1.png"><img src="images/cert-python-essentials-1.png" alt="Certificate details for Python Essentials 1" loading="lazy"></a>
+          <h3>Python Essentials 1</h3>
+          <p>30 hours, December 17, 2024. Networking Academy.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <p>I haven’t held a paid IT job or internship yet. What I do have is group work on school projects with real deadlines and written output:</p>
+      <ul class="plain">
+        <li>Capstone group member on MathAdventure. I wrote the technical background of the paper.</li>
+        <li>Research group member on RE:BOOT. I wrote four sections of the proposal and prepared my parts of the Chapter 1 and Chapter 2 presentations.</li>
+        <li>Tester in a five-member group for SwagLabs. I handled bug reports and the ISO 9126 checklist.</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact and links</h2>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:eljie.gorospe.ecoast@panpacificu.edu.ph">eljie.gorospe.ecoast@panpacificu.edu.ph</a></dd>
+        <dt>Based in</dt><dd>Villasis, Pangasinan, Philippines</dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/your-username">github.com/your-username</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/your-profile">linkedin.com/in/your-profile</a></dd>
+        <dt>Live projects</dt><dd><a href="http://sis-eljie.infinityfreeapp.com">Student Information System</a>, <a href="http://eljie-lab2026.infinityfreeapp.com">Deployment lab</a></dd>
+      </dl>
+    </section>
+
+    <footer>
+      <p>Eljie M. Gorospe, Panpacific University, School of Information Technology. Last updated December 2026.</p>
+    </footer>
+  </main>
+
+</div>
+</body>
+</html>
