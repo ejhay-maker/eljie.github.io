@@ -5,276 +5,335 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eljie M. Gorospe | Web Developer Portfolio</title>
 <meta name="description" content="Portfolio of Eljie M. Gorospe, a third-year BSIT student at Panpacific University looking for an entry-level web developer role.">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f2f4f3;
-    --ink: #1b2430;
-    --muted: #556070;
-    --rule: #c8d0d8;
-    --accent: #2346c8;
-    --sans: "Familjen Grotesk", "Segoe UI", Arial, sans-serif;
-    --serif: "Literata", Georgia, "Times New Roman", serif;
+    --night: #0c0911;
+    --wine: #26101c;
+    --panel: rgba(24, 14, 28, .78);
+    --crimson: #d1262f;
+    --ember: #ff7a1a;
+    --gold: #e3b341;
+    --bone: #efe6d6;
+    --dim: #b7a99a;
+    --link: #ffb454;
+    --display: "Cinzel Decorative", "Trajan Pro", Georgia, serif;
+    --head: "Cinzel", "Trajan Pro", Georgia, serif;
+    --body: "Alegreya Sans", "Segoe UI", Arial, sans-serif;
+    --star: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><polygon points='12.0,2.0 16.3,21.0 4.2,5.8 21.7,14.2 2.3,14.2 19.8,5.8 7.7,21.0' fill='none' stroke='%23e3b341' stroke-width='1.6' stroke-linejoin='round'/></svg>");
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 1.0625rem;
-    line-height: 1.7;
+    margin: 0; color: var(--bone); font-family: var(--body); font-size: 1.15rem; line-height: 1.6;
+    background:
+      radial-gradient(ellipse at 50% -10%, #4a1428 0%, rgba(74,20,40,0) 55%),
+      radial-gradient(ellipse at 85% 60%, rgba(120,30,20,.28) 0%, rgba(120,30,20,0) 50%),
+      var(--night);
+    background-attachment: fixed;
   }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:hover { color: #14298a; }
-  a:focus-visible, .cert a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  #embers { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
-  .layout {
-    display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);
-    gap: 4rem;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 3rem 2rem 4rem;
-  }
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(12,9,17,.92); border-bottom: 1px solid rgba(227,179,65,.35); }
+  .bar ul { list-style: none; margin: 0 auto; padding: .7rem 1rem; max-width: 66rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.6rem; font-family: var(--head); font-weight: 500; font-size: .98rem; }
+  .bar a { color: var(--bone); text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
+  .bar a:hover { color: var(--gold); border-bottom-color: var(--crimson); }
 
-  /* left rail */
-  .rail { position: sticky; top: 3rem; align-self: start; font-family: var(--sans); }
-  .photo {
-    width: 11rem; height: 13.5rem;
-    background: #dfe4e8;
-    border-radius: 3px;
-    overflow: hidden;
-    margin-bottom: 1.25rem;
-    display: grid; place-items: center;
-  }
-  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .photo.nophoto::after { content: "EG"; font-size: 2.6rem; font-weight: 600; color: var(--muted); }
-  .rail h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 .25rem; font-weight: 700; }
-  .rail .role { margin: 0 0 1.5rem; color: var(--muted); font-size: 1.02rem; }
-  .rail nav ul { list-style: none; margin: 0 0 1.75rem; padding: 0; border-left: 2px solid var(--rule); }
-  .rail nav a {
-    display: block; padding: .2rem 0 .2rem .9rem; margin-left: -2px;
-    border-left: 2px solid transparent;
-    color: var(--ink); text-decoration: none; font-weight: 500;
-  }
-  .rail nav a:hover { border-left-color: var(--accent); color: var(--accent); }
-  .rail .quick { font-size: .98rem; line-height: 1.6; }
-  .rail .quick p { margin: 0 0 .35rem; }
+  /* hero */
+  .hero { position: relative; z-index: 1; overflow: hidden; text-align: center; padding: 4.5rem 1.25rem 4rem; }
+  .sigil { position: absolute; left: 50%; top: 50%; width: min(46rem, 120vw); aspect-ratio: 1; margin: calc(min(46rem, 120vw) / -2) 0 0 calc(min(46rem, 120vw) / -2); opacity: .34; filter: drop-shadow(0 0 14px rgba(209,38,47,.7)); animation: spin 90s linear infinite; z-index: -1; }
+  .sigil svg { width: 100%; height: 100%; display: block; }
+  .shield { width: 10.5rem; height: 12.5rem; margin: 0 auto 1.6rem; padding: 4px; background: linear-gradient(160deg, var(--gold), var(--crimson) 55%, var(--gold)); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); filter: drop-shadow(0 0 16px rgba(209,38,47,.55)); }
+  .shield > div { width: 100%; height: 100%; background: #1a0f1f; clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); display: grid; place-items: center; overflow: hidden; }
+  .shield img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .shield.nophoto > div::after { content: "EG"; font-family: var(--display); font-size: 2.6rem; color: var(--gold); margin-bottom: 1.8rem; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 4.4rem); line-height: 1.08; margin: 0 0 .6rem; color: #fff; text-shadow: 0 0 22px rgba(209,38,47,.65), 0 2px 0 #000; animation: slash 1.1s cubic-bezier(.2,.7,.2,1) both, glow 5s ease-in-out 1.2s infinite; }
+  .role { font-family: var(--head); font-weight: 500; font-size: 1.35rem; color: var(--gold); margin: 0 0 .7rem; animation: rise .8s ease-out .9s both; }
+  .motto { max-width: 36rem; margin: 0 auto; color: var(--dim); font-style: italic; animation: rise .8s ease-out 1.2s both; }
+  .blade { width: min(26rem, 80%); height: 3px; margin: 1.8rem auto 0; background: linear-gradient(90deg, transparent, var(--crimson), var(--ember), var(--crimson), transparent); box-shadow: 0 0 12px var(--ember); animation: draw 1s ease-out 1.4s both; transform-origin: center; }
 
-  /* main column */
-  main { max-width: 41rem; }
-  .lede {
-    font-family: var(--sans);
-    font-size: clamp(1.9rem, 3.6vw, 2.7rem);
-    line-height: 1.15;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: 0 0 1.5rem;
-  }
-  section { padding-top: 2.75rem; margin-top: 2.75rem; border-top: 1px solid var(--rule); }
-  section:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
-  h2 { font-family: var(--sans); font-size: 1.45rem; font-weight: 700; margin: 0 0 1rem; }
-  h3 { font-family: var(--sans); font-size: 1.12rem; font-weight: 600; margin: 0; }
-  p { margin: 0 0 1rem; }
+  /* content */
+  .wrap { position: relative; z-index: 1; max-width: 62rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+  .panel { background: var(--panel); border: 1px solid rgba(227,179,65,.28); border-left: 4px solid var(--crimson); padding: 1.7rem 2rem 1.5rem; margin-bottom: 1.75rem; position: relative; }
+  .panel::after { content: ""; position: absolute; top: -1px; right: -1px; width: 1.6rem; height: 1.6rem; background: linear-gradient(225deg, var(--gold) 50%, transparent 50%); }
+  h2 { font-family: var(--head); font-weight: 600; font-size: 1.65rem; line-height: 1.2; color: #fff; margin: 0 0 1.1rem; padding-bottom: .65rem; position: relative; display: flex; align-items: center; gap: .65rem; }
+  h2::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background: var(--star) center / contain no-repeat; filter: drop-shadow(0 0 5px rgba(227,179,65,.8)); }
+  h2::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--crimson), var(--ember) 60%, transparent); box-shadow: 0 0 8px rgba(255,122,26,.7); transition: width 1s cubic-bezier(.2,.7,.2,1); }
+  .js .panel:not(.in) h2::after { width: 0; }
+  h3 { font-family: var(--body); font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: var(--gold); margin: 0; }
+  p { margin: 0 0 .9rem; }
+  .when { color: var(--dim); font-style: italic; margin-bottom: .6rem; }
 
-  .edu .when { color: var(--muted); margin: 0 0 .5rem; }
-
-  dl.skills { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; row-gap: .6rem; column-gap: 1rem; }
-  dl.skills dt { font-family: var(--sans); font-weight: 600; }
+  dl.skills { margin: 0; }
+  dl.skills > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid rgba(239,230,214,.12); }
+  dl.skills dt { color: var(--ember); font-weight: 700; }
   dl.skills dd { margin: 0; }
 
-  .project { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+  .project { padding: 1rem 0; border-top: 1px solid rgba(239,230,214,.12); }
   .project:first-of-type { border-top: 0; padding-top: 0; }
-  .project p { margin: .35rem 0 0; }
-  .project .built { color: var(--muted); font-size: .98rem; }
-  .project .links { margin-top: .4rem; font-family: var(--sans); font-weight: 500; }
-  .project .links a + a { margin-left: 1.25rem; }
+  .project p { margin: .3rem 0 0; }
+  .project .built { color: var(--dim); font-style: italic; }
+  .project .links { margin-top: .45rem; font-weight: 700; }
 
-  .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem; margin: 0; padding: 0; list-style: none; }
-  .cert a { display: block; border: 1px solid var(--rule); background: #fff; }
-  .cert img { display: block; width: 100%; height: auto; }
-  .cert h3 { margin-top: .6rem; font-size: 1.02rem; }
-  .cert p { margin: .1rem 0 0; font-size: .95rem; color: var(--muted); line-height: 1.5; }
+  .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+  .cert a { display: block; padding: 4px; background: linear-gradient(160deg, var(--gold), var(--crimson)); transition: transform .25s ease, box-shadow .25s ease; }
+  .cert a:hover, .cert a:focus-visible { transform: translateY(-4px); box-shadow: 0 8px 22px rgba(209,38,47,.55); }
+  .cert img { display: block; width: 100%; height: auto; background: #fff; }
+  .cert h3 { margin-top: .6rem; font-size: 1.12rem; }
+  .cert p { margin: .1rem 0 0; font-size: 1rem; color: var(--dim); line-height: 1.45; }
 
-  ul.plain { margin: 0 0 1rem; padding-left: 1.2rem; }
-  ul.plain li { margin-bottom: .4rem; }
+  ul.plain { margin: 0 0 .4rem; padding-left: 1.3rem; }
+  ul.plain li { margin-bottom: .45rem; }
+  ul.plain li::marker { color: var(--crimson); }
 
-  .contact dl { display: grid; grid-template-columns: 7rem 1fr; row-gap: .5rem; margin: 0; }
-  .contact dt { font-family: var(--sans); font-weight: 600; }
-  .contact dd { margin: 0; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .two h2 { font-size: 1.4rem; }
+  .two dl { margin: 0; }
+  .two dt { color: var(--ember); font-weight: 700; margin-top: .55rem; }
+  .two dd { margin: 0; overflow-wrap: anywhere; }
+  .two ul { list-style: none; margin: 0; padding: 0; }
+  .two li { margin-bottom: .45rem; overflow-wrap: anywhere; }
 
-  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .92rem; }
+  footer { position: relative; z-index: 1; text-align: center; padding: 1rem 1.25rem 2.5rem; color: var(--dim); font-size: 1rem; }
+  footer p { margin: 0; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes slash { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes glow { 0%, 100% { text-shadow: 0 0 18px rgba(209,38,47,.5), 0 2px 0 #000; } 50% { text-shadow: 0 0 34px rgba(255,122,26,.8), 0 2px 0 #000; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   @media (max-width: 52rem) {
-    .layout { grid-template-columns: 1fr; gap: 2rem; padding: 1.75rem 1.25rem 3rem; }
-    .rail { position: static; display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: start; }
-    .photo { width: 7.5rem; height: 9.5rem; margin-bottom: 0; grid-row: 1 / span 2; }
-    .rail nav, .rail .quick { grid-column: 1 / -1; }
-    .rail nav { margin-top: 1.25rem; }
-    .rail nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; border-left: 0; margin-bottom: 1rem; }
-    .rail nav a { border-left: 0; padding: .1rem 0; margin-left: 0; }
-    .certs { grid-template-columns: 1fr; }
-    dl.skills, .contact dl { grid-template-columns: 1fr; }
-    dl.skills dd { margin-bottom: .5rem; }
+    .panel { padding: 1.3rem 1.15rem 1.1rem; }
+    .certs, .two { grid-template-columns: 1fr; }
+    dl.skills > div { grid-template-columns: 1fr; gap: 0; }
+    .hero { padding: 3rem 1rem 3rem; }
+    .bar ul { gap: .2rem 1rem; font-size: .92rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .js .panel:not(.in) h2::after { width: 100%; }
   }
 </style>
 </head>
 <body>
-<div class="layout">
+<canvas id="embers" aria-hidden="true"></canvas>
 
-  <aside class="rail">
-    <div class="photo"><img src="profile.jpg" alt="Eljie M. Gorospe" onerror="this.parentNode.classList.add('nophoto');this.remove();"></div>
-    <div>
-      <h1>Eljie M. Gorospe</h1>
-      <p class="role">BSIT student, aspiring web developer</p>
+<nav class="bar" aria-label="Sections">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#objective">Objective</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="sigil" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><polygon points="100.0,8.0 139.9,182.9 28.1,42.6 189.7,120.5 10.3,120.5 171.9,42.6 60.1,182.9" fill="none" stroke="#e3b341" stroke-width="1.3" stroke-linejoin="round"/><circle cx="100" cy="100" r="96" fill="none" stroke="#d1262f" stroke-width="1"/><circle cx="100" cy="100" r="64" fill="none" stroke="#e3b341" stroke-width=".5" stroke-dasharray="2 5"/></svg>
+  </div>
+  <div class="shield"><div><img src="profile.jpg" alt="Portrait of Eljie M. Gorospe" onerror="this.closest('.shield').classList.add('nophoto');this.remove();"></div></div>
+  <h1>Eljie M. Gorospe</h1>
+  <p class="role">Aspiring Web Developer</p>
+  <p class="motto">I build small web systems and test them until they hold up.</p>
+  <div class="blade"></div>
+</header>
+
+<div class="wrap">
+
+  <section class="panel" id="introduction">
+    <h2>Personal Introduction</h2>
+    <p>I am Eljie Gorospe, a third-year Bachelor of Science in Information Technology student at Panpacific University in Urdaneta. I work mostly with PHP and MySQL for the web, write programs in Python, and like testing a system to find what breaks before a user does. This site collects my projects, certificates, and contact details in one place.</p>
+  </section>
+
+  <section class="panel" id="objective">
+    <h2>Career Objective</h2>
+    <p>I’m looking for an entry-level Web Developer position, or an internship, where I can work on real websites and systems for clients. Over the next few years I want to grow into a full-stack developer who can take a feature from the database to the screen and check it before anyone else has to.</p>
+  </section>
+
+  <section class="panel" id="education">
+    <h2>Educational Background</h2>
+    <h3>Bachelor of Science in Information Technology</h3>
+    <p class="when">Panpacific University, School of Information Technology, Urdaneta Campus. Currently in third year.</p>
+    <p>Alongside my regular subjects, I have finished short certificate courses in HTML, Python, networking, and IT customer support (see the certificates below). Subjects that shaped my projects the most were web development, programming, and software testing.</p>
+  </section>
+
+  <section class="panel" id="skills">
+    <h2>Technical Skills</h2>
+    <dl class="skills">
+      <div><dt>Web</dt><dd>HTML, CSS, JavaScript, PHP</dd></div>
+      <div><dt>Programming</dt><dd>Python, PHP, JavaScript</dd></div>
+      <div><dt>Databases</dt><dd>MySQL with phpMyAdmin, JSON data storage</dd></div>
+      <div><dt>Networking</dt><dd>Networking fundamentals</dd></div>
+      <div><dt>Tools</dt><dd>Git and GitHub, Netlify, InfinityFree hosting, MockFlow for wireframes, Windows 11</dd></div>
+      <div><dt>Testing</dt><dd>Manual testing, test planning, bug reports, ISO 9126 quality checklist</dd></div>
+      <div><dt>Support</dt><dd>Basic help desk and troubleshooting practice</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel" id="projects">
+    <h2>Projects and Accomplishments</h2>
+
+    <article class="project">
+      <h3>Student Information System (PHP and MySQL)</h3>
+      <p>A web system for managing departments, courses, and students. It has login and logout, a dashboard, add, edit, and delete pages for each record type, student academic history, status updates, and an admin activity log that records changes. I deployed it online on InfinityFree.</p>
+      <p class="built">Built with PHP, MySQL, HTML, and CSS.</p>
+      <p class="links"><a href="https://sis-eljie.infinityfreeapp.com/1sis/">Open the live system</a></p>
+    </article>
+
+    <article class="project">
+      <h3>Student Information System (Python)</h3>
+      <p>A second version of the same idea, written in Python. Records are stored in JSON files and the folders are arranged so the project can be moved to the cloud later. The code is kept in a GitHub repository.</p>
+      <p class="built">Built with Python and JSON.</p>
+      <p class="links"><a href="https://github.com/ejhay-maker/student-info-system">View the repository</a></p>
+    </article>
+
+    <article class="project">
+      <h3>Full-stack deployment lab</h3>
+      <p>A PHP and MySQL page hosted on InfinityFree. I created the database table in phpMyAdmin, uploaded the files, and confirmed the live page could connect to the database.</p>
+      <p class="links"><a href="https://eljie-lab2026.infinityfreeapp.com">Open the live page</a></p>
+    </article>
+
+    <article class="project">
+      <h3>MathAdventure, capstone project</h3>
+      <p>A gamified math learning system for Grade 1 learners, developed with a group of four. I wrote the Technical Background section of Chapter 1 of our paper.</p>
+    </article>
+
+    <article class="project">
+      <h3>RE:BOOT, capsule proposal</h3>
+      <p>A proposal for a 2D game that teaches basic IT and programming concepts. Players work in a glitched virtual world using a Debugger tool and visual code blocks. In our group I wrote the Background of the Study, Variables, Sources of Data, and Instrument sections.</p>
+    </article>
+
+    <article class="project">
+      <h3>SwagLabs manual testing, group project</h3>
+      <p>Our group wrote a full test plan for the SwagLabs demo store at saucedemo.com and tested it on Windows 11 with Google Chrome. My part was the bug reports and the ISO 9126 checklist.</p>
+    </article>
+  </section>
+
+  <section class="panel" id="certificates">
+    <h2>Certificates and Trainings</h2>
+    <p>Select a certificate to see the full image.</p>
+    <ul class="certs">
+      <li class="cert">
+        <a href="cert-it-customer-support-basics.png"><img src="cert-it-customer-support-basics.png" alt="Certificate details for IT Customer Support Basics" loading="lazy"></a>
+        <h3>IT Customer Support Basics</h3>
+        <p>4 hours, June 14, 2026. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
+      </li>
+      <li class="cert">
+        <a href="cert-html-essentials.png"><img src="cert-html-essentials.png" alt="Certificate details for HTML Essentials" loading="lazy"></a>
+        <h3>HTML Essentials</h3>
+        <p>30 hours, May 9, 2026. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
+      </li>
+      <li class="cert">
+        <a href="cert-networking-basics.png"><img src="cert-networking-basics.png" alt="Certificate details for Networking Basics" loading="lazy"></a>
+        <h3>Networking Basics</h3>
+        <p>22 hours, February 15, 2025. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
+      </li>
+      <li class="cert">
+        <a href="cert-python-essentials-2.png"><img src="cert-python-essentials-2.png" alt="Certificate details for Python Essentials 2" loading="lazy"></a>
+        <h3>Python Essentials 2</h3>
+        <p>40 hours, February 15, 2025. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
+      </li>
+      <li class="cert">
+        <a href="cert-python-essentials-1.png"><img src="cert-python-essentials-1.png" alt="Certificate details for Python Essentials 1" loading="lazy"></a>
+        <h3>Python Essentials 1</h3>
+        <p>30 hours, December 17, 2024. Networking Academy.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel" id="experience">
+    <h2>Work Experience</h2>
+    <p>I haven’t held a paid IT job or internship yet. What I do have is group work on school projects with real deadlines and written output:</p>
+    <ul class="plain">
+      <li>Capstone group member on MathAdventure. I wrote the technical background of the paper.</li>
+      <li>Research group member on RE:BOOT. I wrote four sections of the proposal and prepared my parts of the Chapter 1 and Chapter 2 presentations.</li>
+      <li>Tester in a five-member group for SwagLabs. I handled bug reports and the ISO 9126 checklist.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="contact">
+    <div class="two">
+      <div>
+        <h2>Contact Information</h2>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:eljie.gorospe.ecoast@panpacificu.edu.ph">eljie.gorospe.ecoast@panpacificu.edu.ph</a></dd>
+          <dt>Based in</dt><dd>Villasis, Pangasinan, Philippines</dd>
+          <dt>School</dt><dd>Panpacific University, Urdaneta Campus</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Professional Links</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/eljie-gorospe-ecoast-3267a7457">LinkedIn profile</a></li>
+          <li><a href="https://github.com/ejhay-maker">GitHub profile</a></li>
+          <li><a href="https://github.com/ejhay-maker/student-info-system">Student Information System (Python) repository</a></li>
+          <li><a href="https://sis-eljie.infinityfreeapp.com/1sis/">Student Information System, live</a></li>
+          <li><a href="https://eljie-lab2026.infinityfreeapp.com">Deployment lab, live</a></li>
+        </ul>
+      </div>
     </div>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="quick">
-      <p><a href="mailto:eljie.gorospe.ecoast@panpacificu.edu.ph">Email me</a></p>
-      <p><a href="https://github.com/ejhay-maker">GitHub</a></p>
-      <p><a href="https://www.linkedin.com/in/eljie-gorospe-ecoast-3267a7457">LinkedIn</a></p>
-    </div>
-  </aside>
-
-  <main>
-    <section id="about">
-      <p class="lede">I build small web systems and test them until they hold up.</p>
-      <p>I’m Eljie Gorospe, a third-year Bachelor of Science in Information Technology student at Panpacific University in Urdaneta. I work mostly with PHP and MySQL for the web, write programs in Python, and like testing a system to find what breaks before a user does. This site collects my projects, certificates, and contact details in one place.</p>
-      <h2>Career objective</h2>
-      <p>I’m looking for an entry-level Web Developer position, or an internship, where I can work on real websites and systems for clients. Over the next few years I want to grow into a full-stack developer who can take a feature from the database to the screen and check it before anyone else has to.</p>
-    </section>
-
-    <section id="education" class="edu">
-      <h2>Education</h2>
-      <h3>Bachelor of Science in Information Technology</h3>
-      <p class="when">Panpacific University, School of Information Technology, Urdaneta Campus. Currently in third year.</p>
-      <p>Alongside my regular subjects, I have finished short certificate courses in HTML, Python, networking, and IT customer support (see the certificates below). Subjects that shaped my projects the most were web development, programming, and software testing.</p>
-    </section>
-
-    <section id="skills">
-      <h2>Technical skills</h2>
-      <dl class="skills">
-        <dt>Web</dt><dd>HTML, CSS, JavaScript, PHP</dd>
-        <dt>Programming</dt><dd>Python, PHP, JavaScript</dd>
-        <dt>Databases</dt><dd>MySQL with phpMyAdmin, JSON data storage</dd>
-        <dt>Networking</dt><dd>Networking fundamentals</dd>
-        <dt>Tools</dt><dd>Git and GitHub, Netlify, InfinityFree hosting, MockFlow for wireframes, Windows 11</dd>
-        <dt>Testing</dt><dd>Manual testing, test planning, bug reports, ISO 9126 quality checklist</dd>
-        <dt>Support</dt><dd>Basic help desk and troubleshooting practice</dd>
-      </dl>
-    </section>
-
-    <section id="projects">
-      <h2>Projects and accomplishments</h2>
-
-      <article class="project">
-        <h3>Student Information System (PHP and MySQL)</h3>
-        <p>A web system for managing departments, courses, and students. It has login and logout, a dashboard, add, edit, and delete pages for each record type, student academic history, status updates, and an admin activity log that records changes. I deployed it online on InfinityFree.</p>
-        <p class="built">Built with PHP, MySQL, HTML, and CSS.</p>
-        <p class="links"><a href="https://sis-eljie.infinityfreeapp.com/1sis/">Open the live system</a></p>
-      </article>
-
-      <article class="project">
-        <h3>Student Information System (Python)</h3>
-        <p>A second version of the same idea, written in Python. Records are stored in JSON files and the folders are arranged so the project can be moved to the cloud later. The code is kept in a GitHub repository.</p>
-        <p class="built">Built with Python and JSON.</p>
-        <p class="links"><a href="https://github.com/ejhay-maker/student-info-system">View the repository</a></p>
-      </article>
-
-      <article class="project">
-        <h3>Full-stack deployment lab</h3>
-        <p>A PHP and MySQL page hosted on InfinityFree. I created the database table in phpMyAdmin, uploaded the files, and confirmed the live page could connect to the database.</p>
-        <p class="links"><a href="https://eljie-lab2026.infinityfreeapp.com">Open the live page</a></p>
-      </article>
-
-      <article class="project">
-        <h3>MathAdventure, capstone project</h3>
-        <p>A gamified math learning system for Grade 1 learners, developed with a group of four. I wrote the Technical Background section of Chapter 1 of our paper.</p>
-      </article>
-
-      <article class="project">
-        <h3>RE:BOOT, capsule proposal</h3>
-        <p>A proposal for a 2D game that teaches basic IT and programming concepts. Players work in a glitched virtual world using a Debugger tool and visual code blocks. In our group I wrote the Background of the Study, Variables, Sources of Data, and Instrument sections.</p>
-      </article>
-
-      <article class="project">
-        <h3>SwagLabs manual testing, group project</h3>
-        <p>Our group wrote a full test plan for the SwagLabs demo store at saucedemo.com and tested it on Windows 11 with Google Chrome. My part was the bug reports and the ISO 9126 checklist.</p>
-      </article>
-    </section>
-
-    <section id="certificates">
-      <h2>Certificates and trainings</h2>
-      <p>Select a certificate to see the full image.</p>
-      <ul class="certs">
-        <li class="cert">
-          <a href="cert-it-customer-support-basics.png"><img src="cert-it-customer-support-basics.png" alt="Certificate details for IT Customer Support Basics" loading="lazy"></a>
-          <h3>IT Customer Support Basics</h3>
-          <p>4 hours, June 14, 2026. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
-        </li>
-        <li class="cert">
-          <a href="cert-html-essentials.png"><img src="cert-html-essentials.png" alt="Certificate details for HTML Essentials" loading="lazy"></a>
-          <h3>HTML Essentials</h3>
-          <p>30 hours, May 9, 2026. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
-        </li>
-        <li class="cert">
-          <a href="cert-networking-basics.png"><img src="cert-networking-basics.png" alt="Certificate details for Networking Basics" loading="lazy"></a>
-          <h3>Networking Basics</h3>
-          <p>22 hours, February 15, 2025. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
-        </li>
-        <li class="cert">
-          <a href="cert-python-essentials-2.png"><img src="cert-python-essentials-2.png" alt="Certificate details for Python Essentials 2" loading="lazy"></a>
-          <h3>Python Essentials 2</h3>
-          <p>40 hours, February 15, 2025. Panpacific University North Philippines, Tayug Campus. Instructor: Armie Valencia.</p>
-        </li>
-        <li class="cert">
-          <a href="cert-python-essentials-1.png"><img src="cert-python-essentials-1.png" alt="Certificate details for Python Essentials 1" loading="lazy"></a>
-          <h3>Python Essentials 1</h3>
-          <p>30 hours, December 17, 2024. Networking Academy.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      <p>I haven’t held a paid IT job or internship yet. What I do have is group work on school projects with real deadlines and written output:</p>
-      <ul class="plain">
-        <li>Capstone group member on MathAdventure. I wrote the technical background of the paper.</li>
-        <li>Research group member on RE:BOOT. I wrote four sections of the proposal and prepared my parts of the Chapter 1 and Chapter 2 presentations.</li>
-        <li>Tester in a five-member group for SwagLabs. I handled bug reports and the ISO 9126 checklist.</li>
-      </ul>
-    </section>
-
-    <section id="contact" class="contact">
-      <h2>Contact and links</h2>
-      <dl>
-        <dt>Email</dt><dd><a href="mailto:eljie.gorospe.ecoast@panpacificu.edu.ph">eljie.gorospe.ecoast@panpacificu.edu.ph</a></dd>
-        <dt>Based in</dt><dd>Villasis, Pangasinan, Philippines</dd>
-        <dt>GitHub</dt><dd><a href="https://github.com/ejhay-maker">github.com/ejhay-maker</a></dd>
-        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/eljie-gorospe-ecoast-3267a7457">linkedin.com/in/eljie-gorospe-ecoast-3267a7457</a></dd>
-        <dt>Live projects</dt><dd><a href="https://sis-eljie.infinityfreeapp.com/1sis/">Student Information System</a>, <a href="https://eljie-lab2026.infinityfreeapp.com">Deployment lab</a></dd>
-      </dl>
-    </section>
-
-    <footer>
-      <p>Eljie M. Gorospe, Panpacific University, School of Information Technology. Last updated December 2026.</p>
-    </footer>
-  </main>
+  </section>
 
 </div>
+
+<footer>
+  <p>Eljie M. Gorospe, Panpacific University, School of Information Technology. Last updated December 2026.</p>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* underline sweep when a section scrolls into view */
+  var panels = document.querySelectorAll('.panel');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    panels.forEach(function (p) { io.observe(p); });
+  } else {
+    panels.forEach(function (p) { p.classList.add('in'); });
+  }
+
+  /* rising embers */
+  if (reduce) return;
+  var c = document.getElementById('embers'), x = c.getContext('2d'), w, h, P = [];
+  function size() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+  function make(init) {
+    return { x: Math.random() * w, y: init ? Math.random() * h : h + 10, r: Math.random() * 1.8 + 0.6,
+             vy: Math.random() * 0.6 + 0.25, vx: (Math.random() - 0.5) * 0.3, a: Math.random() * 0.55 + 0.3, t: Math.random() * 6.28 };
+  }
+  function init() { size(); P = []; var n = Math.min(70, Math.floor(w / 18)); for (var i = 0; i < n; i++) P.push(make(true)); }
+  function tick() {
+    x.clearRect(0, 0, w, h);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      p.t += 0.02; p.y -= p.vy; p.x += p.vx + Math.sin(p.t) * 0.3;
+      var a = p.a * (0.6 + 0.4 * Math.sin(p.t * 2));
+      x.fillStyle = 'rgba(255,' + (110 + Math.floor(p.r * 30)) + ',30,' + a.toFixed(2) + ')';
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+      x.fillStyle = 'rgba(255,90,20,' + (a * 0.18).toFixed(2) + ')';
+      x.beginPath(); x.arc(p.x, p.y, p.r * 3.2, 0, 6.283); x.fill();
+      if (p.y < -10) P[i] = make(false);
+    }
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', init);
+  init(); tick();
+})();
+</script>
 </body>
 </html>
